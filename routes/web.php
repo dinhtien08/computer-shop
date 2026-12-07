@@ -2,8 +2,9 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Customer\ProductController as CustomerProductController;
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Route;
@@ -84,9 +85,9 @@ Route::middleware('auth')->group(function () {
 
 // Customer: yêu cầu đăng nhập, đúng role và xác thực email
 Route::middleware(['auth', 'role:customer', 'verified'])->group(function () {
-    Route::get('/', function () {
-        return view('home');
-    })->name('home');
+    Route::get('/', [CustomerProductController::class, 'index'])->name('home');
+    Route::get('/products/{product}', [CustomerProductController::class, 'show'])
+        ->name('customer.products.show');
 
     // Các route Customer khác đặt tại đây
 });
@@ -99,5 +100,5 @@ Route::prefix('admin')
         Route::view('/', 'admin.dashboard')->name('dashboard');
 
         Route::resource('categories', CategoryController::class);
-        Route::resource('products', ProductController::class);
+        Route::resource('products', AdminProductController::class);
     });
