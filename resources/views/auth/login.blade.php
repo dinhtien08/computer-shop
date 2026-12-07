@@ -37,6 +37,13 @@
             autocomplete="current-password"
         />
 
+        <div class="flex justify-end">
+            <a href="{{ route('password.request') }}"
+            class="auth-link text-sm">
+                Quên mật khẩu?
+            </a>
+        </div>
+        
         <button type="submit" class="auth-button">
             Đăng nhập
         </button>
